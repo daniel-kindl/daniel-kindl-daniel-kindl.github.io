@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "dk-build": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "93751257e80b130503d9be27ac447c66abeef2ddae2376b0c2aafd509ed021c2",
+      "skillPath": "skills/dk-build/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-delegate": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "b36c840ba957ae9cd4818a6d18be8869b6f5a881a33c5929b44b39e3e99af067",
+      "skillPath": "skills/dk-delegate/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-docs": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "fdd4c1ba64547be12845e6490a71db29ed40af96e260e3b27784e57b154e6fde",
+      "skillPath": "skills/dk-docs/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-grill": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "efe2942a76b19730e9a57f8f06325b29746f1767e06b5f8da2e15ae91ea53b9b",
+      "skillPath": "skills/dk-grill/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-plain": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "d083c9fa26c0c9aa6d0ddb25d76c25f606cba6db2134d963f1f0d12f75f8af35",
+      "skillPath": "skills/dk-plain/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-plan": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "8cb85502bd23cc26c7104e023f1b2ce9ca9af3720806af5da98f32d844546dea",
+      "skillPath": "skills/dk-plan/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-pr": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "f657c696c6af3b1e5a558126df2901d450e5f8fc45a56d9d69f16eb34c4c9b6b",
+      "skillPath": "skills/dk-pr/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-review": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "0da790994e2ccd780c393b3e1f25f5f03f998faceda11c1ce1566dd17ba2c907",
+      "skillPath": "skills/dk-review/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-setup": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "a117ffba83910be147c85a20432066e1ce357ea07fd7032e99a1520e674f76d5",
+      "skillPath": "skills/dk-setup/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    },
+    "dk-spec": {
+      "commit": "1917a8df99bf56c4161b2c4d524a28ea45321953",
+      "computedHash": "7386366152a14d97561831a514a015d67935cc03c60968bdf288b255669fdd9e",
+      "skillPath": "skills/dk-spec/SKILL.md",
+      "source": "daniel-kindl/dkstack",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

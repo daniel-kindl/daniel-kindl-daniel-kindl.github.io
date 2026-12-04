@@ -3,3 +3,6 @@ dist/
 node_modules/
 package-lock.json
 .remember/
+.agents/
+.claude/skills/
+skills-lock.json
