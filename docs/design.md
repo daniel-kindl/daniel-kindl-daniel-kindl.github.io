@@ -1,6 +1,6 @@
 ---
 name: Daniel Kindl Portfolio
-description: A terminal/build-log aesthetic portfolio — bracketed mono status labels, hairline borders, zero shadows, one rare accent.
+description: A portfolio that looks like a build log. Bracketed mono status labels, hairline borders, no shadows and one rare accent.
 colors:
   paper: '#faf9f6'
   ink: '#1a1a1a'
@@ -100,280 +100,223 @@ components:
 
 # Design System: Daniel Kindl Portfolio
 
+The frontmatter above holds the design tokens. This page explains how to use them. The values in
+code are the CSS variables in `src/styles/global.css`.
+
 ## Overview
 
-**Creative North Star: "The Build Log"**
+**North star: "The Build Log".** Each page looks like the terminal output of a well-run CI
+pipeline, not like a brochure. The design of the site is evidence for its main claim about its
+author: production discipline before decoration.
 
-This is a CI console rendered as a portfolio: every surface reads like the terminal output of a
-well-run engineering pipeline rather than a designed brochure. Status labels sit in literal square
-brackets (`[SKIP_TO_CONTENT]`, `[Copy]`, `[Light]`/`[Dark]`). Sections are separated by hairline
-rules, not cards or shadows. Type is either a bold geometric display face for structure or a
-monospace face for anything that reads as system state, metadata, or a control. The overall effect
-is restrained, precise, and quietly confident — the site's own construction is evidence for the
-"production discipline over flash" claim it makes about its author.
+Do not use the style of glossy SaaS marketing: soft gradients, rounded cards, friendly
+illustrations or drop shadows.
 
-Anti-reference: generic glossy SaaS marketing — soft gradients, bubbly rounded cards, friendly
-illustration, drop shadows implying elevation. None of that vocabulary belongs here. Decoration is
-rejected in favor of legibility and evidence.
+Key characteristics:
 
-**Key Characteristics:**
-
-- Bracketed mono status labels as the system's one recurring signature motif
-- Zero border-radius outside a single 8px timeline dot; zero box-shadow anywhere
-- All separation done with 1px hairline borders (bottom rules and vertical rails), never a filled
-  card surface distinct from the page background
-- One accent color, used only at interaction/focus moments, never decoratively
-- Two-register typography: Space Grotesk for structure (headings, eyebrows), JetBrains Mono for
-  system/control chrome (nav, buttons, tags, metadata), Kindl Sans for reading body copy
+- Mono status labels in square brackets. This is the one signature motif.
+- No border radius, except one 8px dot on each timeline event. No box shadow at this time.
+- A 1px border separates regions: a bottom rule or a left rail. No card has a surface color that
+  is different from the page.
+- One accent hue, green, only for interaction and focus.
+- Three typefaces with fixed jobs. Space Grotesk is for structure: headings and eyebrows. JetBrains
+  Mono is for controls and system state: navigation, buttons, tags and metadata. Kindl Sans is for
+  body text.
 
 ## Colors
 
-Palette character: near-monochrome paper/ink with a single rare accent; every neutral has a
-confirmed light and dark counterpart via `data-theme`.
+The palette is near-monochrome paper and ink with one rare accent. Each neutral has a light value
+and a dark value. The `data-theme` attribute on the root element selects the theme.
 
-### Primary
+| Name           | Light     | Dark      | Variable               | Use                                                                                 |
+| :------------- | :-------- | :-------- | :--------------------- | :---------------------------------------------------------------------------------- |
+| Ink            | `#1a1a1a` | `#f5f5f5` | `--text-primary`       | Text with high emphasis. The fill of a primary button on hover.                     |
+| Paper          | `#faf9f6` | `#0a0a0a` | `--bg-primary`         | The page background. Dark is near-black, not pure black.                            |
+| Graphite       | `#666666` | `#a0a0a0` | `--text-muted`         | Muted text: captions, eyebrows, metadata. The border of a primary button and a tag. |
+| Hairline       | `#e5e5e5` | `#262626` | `--border-color`       | Dividers, rails and figure frames.                                                  |
+| Input border   | `#8a8a8a` | `#666666` | `--border-interactive` | The border of the search input. It has a 3:1 contrast with the page.                |
+| Terminal green | `#10b981` | `#10b981` | `--accent`             | Text selection and the skip link. See the Rare Accent Rule.                         |
+| Focus green    | `#047857` | `#10b981` | `--accent-focus`       | The focus ring of the copy-code button and of a scrollable table.                   |
 
-- **Ink** (`#1a1a1a` light / `#f5f5f5` dark, token `ink`/`bone`): primary text color and the
-  "inverted" fill buttons use on hover. Carries all high-emphasis content and the active/inverted
-  state of controls.
+**The Hairline Rule.** Show separation with one 1px border in the hairline color. Do not use a
+shadow or a card background. To separate two regions, draw a line between them.
 
-### Neutral
-
-- **Paper** (`#faf9f6` light / `#0a0a0a` dark, token `paper`/`void`): page background in both
-  themes — warm off-white in light mode, near-black (not pure black) in dark mode.
-- **Graphite** (`#666666` light / `#a0a0a0` dark, token `graphite`/`ash`): muted text — captions,
-  eyebrows, secondary button labels, metadata.
-- **Hairline** (`#e5e5e5` light / `#262626` dark, token `hairline`/`hairline-dark`): the only
-  border color in the system. Used for every divider, rail, tag outline, and card boundary.
-
-### Named Rules
-
-**The Hairline Rule.** Depth and separation are always a single 1px border in the hairline token,
-never a shadow and never a card background distinct from the page. If two regions need to be told
-apart, draw a line between them; don't lift one off the page.
-
-**The Rare Accent Rule.** Terminal Green (`#10b981`, token `terminal-green`, same value in both
-themes) appears only at interaction and focus moments — text selection highlight, the skip-to-
-content link, and one focus-visible ring on the code-copy control. It never fills a button, tag, or
-decorative surface. Its rarity is what makes it register as a signal rather than a brand color.
+**The Rare Accent Rule.** Terminal green shows only at interaction and focus: the selection
+highlight, the skip link and the focus rings named above. It never fills a button, a tag or a
+decorative surface. It is a signal because it is rare.
 
 ## Typography
 
-**Display Font:** Space Grotesk (with ui-sans-serif, system-ui fallback)
-**Body Font:** Kindl Sans (with ui-sans-serif, system-ui fallback). Kindl Sans is a Modified Version of IBM Plex Sans 3.201 under the SIL OFL 1.1.
-**Label/Mono Font:** JetBrains Mono (with ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas
-fallback)
+| Role    | Typeface       | Use                                                              |
+| :------ | :------------- | :--------------------------------------------------------------- |
+| Display | Space Grotesk  | Each heading (bold, uppercase, tight tracking) and each eyebrow. |
+| Mono    | JetBrains Mono | Navigation, buttons, tags, dates, metadata and bracketed labels. |
+| Body    | Kindl Sans     | Paragraph text only.                                             |
 
-**Character:** Space Grotesk carries every heading and eyebrow label — bold, uppercase, tight
-tracking, geometric and structural. JetBrains Mono carries anything that behaves like system
-output: navigation, buttons, tags, dates, build metadata, bracketed status text. Kindl Sans is
-reserved for actual reading — paragraph body copy only.
+Each typeface falls back to the system fonts listed in the frontmatter. Kindl Sans is a Modified
+Version of IBM Plex Sans 3.201 under the SIL OFL 1.1. See
+[`LICENSE-CONTENT.md`](../LICENSE-CONTENT.md).
 
 ### Hierarchy
 
-- **Display / Hero H1** (700, `clamp(2.25rem, 6vw, 3.75rem)` i.e. text-4xl→text-6xl, `leading-tight`
-  below `sm:` stepping up to `leading-none` at `sm:` and above): the homepage hero headline only;
-  the single largest, boldest moment on the site. `leading-none` reads as confident at desktop
-  sizes but collides across the 3-line wrap the headline takes on narrow phones — `leading-tight`
-  below `sm:` keeps that legible without weakening the desktop treatment.
-- **Headline / H1** (700, `1.875rem→2.25rem` i.e. text-3xl→text-4xl, tight leading): page titles.
-- **Title / H2** (700, `1.25rem→1.5rem` i.e. text-xl→text-2xl): section headings.
-- **Subtitle / H3** (700, `1rem→1.125rem` i.e. text-base→text-lg; `0.875rem` on Timeline events):
-  card and sub-section headings.
-- **Sub-subtitle / H4–H6** (700, `0.875rem`, tight tracking): the rare markdown post that nests a
-  heading below H3 — reuses the Timeline-event `0.875rem` step rather than introducing a new size.
-- **Body** (400, `1rem`, line-height 1.625): paragraph copy; all headings and body share `text-
-primary`/`ink`, body additionally uses `leading-relaxed` for long-form readability.
-- **Eyebrow / Label** (400, `0.75rem`, `tracking-wider`, uppercase, `graphite`/muted): the small
-  category tag above every section and card ("Project 01 · Role", "Selected Work").
-- **Mono / Meta** (400, `0.75rem`–`0.625rem`, `tracking-tight`, uppercase where used): buttons
-  (0.75rem), tags (0.625rem/10px), nav, footer, timeline dates (`tabular-nums`). `0.625rem`/10px is
-  reserved for short labels/values (tags, dates, metadata-rail entries) — any run of prose long
-  enough to read as a sentence steps up to `text-sm` (0.875rem) regardless of its surrounding
-  metadata block, so it never renders below a comfortable reading size on mobile.
+| Level         | Weight | Size                                                      | Use                                                                                                  |
+| :------------ | :----- | :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| Hero H1       | 700    | `text-4xl` to `text-6xl`                                  | The home page headline only.                                                                         |
+| H1            | 700    | `text-3xl` to `text-4xl`, tight leading                   | Page titles.                                                                                         |
+| H2            | 700    | `text-xl` to `text-2xl`                                   | Section headings.                                                                                    |
+| H3            | 700    | `text-base` to `text-lg`. `0.875rem` on a timeline event. | Card and subsection headings.                                                                        |
+| H4 to H6      | 700    | `0.875rem`, tight tracking                                | A rare nested heading in a post.                                                                     |
+| Body          | 400    | `1rem`, line height 1.625                                 | Paragraph text. Long text uses `leading-relaxed`.                                                    |
+| Eyebrow       | 400    | `0.75rem`, `tracking-wider`, uppercase, graphite          | The small label above a section or a card, for example "Selected Work".                              |
+| Mono and meta | 400    | `0.75rem` or `0.625rem`, `tracking-tight`                 | Buttons at `0.75rem`. Tags, dates and rail entries at `0.625rem`. Timeline dates use `tabular-nums`. |
 
-All heading variants (H1–H3) are uppercase with tight tracking by construction — there is no
-sentence-case heading anywhere in the system.
+- The hero H1 uses `leading-tight` below the `sm:` breakpoint and `leading-none` at `sm:` and
+  above. On a narrow phone the headline wraps to three lines, and `leading-none` makes the lines
+  touch.
+- Use `0.625rem` only for short labels and values. Text that reads as a sentence uses at least
+  `text-sm` (`0.875rem`), also inside a metadata block.
+- H1 to H3 are always uppercase with tight tracking. No heading uses sentence case.
 
 ### The prose register
 
-Long-form markdown (`.prose`) runs on its own small set of steps, because it has needs the
-component scale does not: headings that separate sections without shouting, and code and tables
-that stay legible while sitting visually below body copy. Three steps exist only here.
+Long Markdown text (`.prose`) has three steps of its own. Nothing outside `.prose` uses them.
 
-- **`prose-subtitle`** (`1.05rem`): `.prose h3`. Deliberately just above body rather than on the
-  component H3's `1rem→1.125rem` responsive pair — prose headings do not step up at `md:`, so a
-  fixed value a hair above body copy is what separates them from it.
-- **`prose-minor`** (`0.875rem`): `.prose h4`–`h6` and `.prose table`. Reuses the Timeline-event
-  step rather than introducing a fourth size, per the H4–H6 rule above.
-- **`prose-code`** (`0.8125rem`): `.prose pre`. Sits between `prose-minor` and the `0.75rem` mono
-  step: code blocks are long runs that need more than label size, but reading below body size is
-  what marks them as machine output rather than prose.
+| Token            | Size        | Use                                                                                                   |
+| :--------------- | :---------- | :---------------------------------------------------------------------------------------------------- |
+| `prose-subtitle` | `1.05rem`   | `.prose h3`. A fixed size a little above body text. Prose headings do not grow at `md:`.              |
+| `prose-minor`    | `0.875rem`  | `.prose h4` to `h6`, and `.prose table`. The same step as a timeline event.                           |
+| `prose-code`     | `0.8125rem` | `.prose pre`. Larger than a label for long code, smaller than body text to mark it as machine output. |
 
-These are documented rather than folded into the component ramp because they apply to authored
-content only. Nothing outside `.prose` may use them.
+### The Bracket Label Rule
 
-### Named Rules
+Put a transient or system-state label in square brackets and in mono type:
 
-**The Bracket Label Rule.** A transient or system-state label — the skip link, the copy-code
-button's idle/success/failure text, the theme toggle's current-mode label — is wrapped in literal
-square brackets and set in mono type (`[SKIP_TO_CONTENT]`, `[Copy]` → `[Copied]`, `[Light]` /
-`[Dark]`). Reserve brackets for these transient/utility states; permanent navigation labels and
-body copy never take brackets.
+- The skip link: `[SKIP_TO_CONTENT]`.
+- The copy-code button: `[Copy]`, then `[Copied]`.
+- The theme toggle: `[Light]` or `[Dark]`.
+- The mobile table of contents: `[+] On This Page`.
+
+Permanent navigation labels and body text never use brackets.
 
 ## Layout
 
-Single-column vertical rhythm: the whole site is a stack of full-bleed horizontal bands, each
-separated by a hairline `border-b`, never a grid of floating cards. `Container` (`max-w-5xl`,
-`px-4`/`md:px-8`) is the single owner of horizontal inset — `Header`, `Footer`, and page content all
-render through it, so chrome and content always share the same left/right edge. The outer `<main>`
-itself carries no width cap or padding of its own; it exists purely as the landmark and flex-grow
-element.
+- The site is one column of full-width bands. A hairline `border-b` separates the bands. Do not
+  use a grid of floating cards.
+- `Container` (`max-w-5xl`, `px-4`, `md:px-8`) owns the horizontal inset. The header, the footer
+  and the page content all use it, so they share the same left and right edge. The `<main>`
+  element has no width limit and no padding.
+- Major sections use `py-20`. Page headers use `py-12` to `py-20`.
+- The project card is the one exception to the single column. At `md:` it is a 12-column grid with
+  a 7/5 split. The two parts change sides from one card to the next.
+- A left rail (`border-l`) marks a secondary or metadata column. Examples are the project status
+  readout, the profile readout on `/about` and the CV timeline.
 
-Section rhythm is generous and consistent: `py-20` for major homepage/page sections, `py-12`–`py-
-20` for page headers. The one deliberate exception to single-column stacking is the project case-
-study row, which becomes a 12-column grid at `md:` (7/5 split, content first) and alternates left/
-right order (zig-zag) by index — everything else, including writing posts and tags, stays single-
-column full-width within its container.
+## Elevation and shapes
 
-Vertical rails (`border-l`) are used instead of side padding or backgrounds to indicate a
-secondary/metadata column (the project card's status readout, the CV timeline).
-
-## Elevation & Depth
-
-Flat by current implementation: no `box-shadow` appears anywhere in the codebase. All depth and
-grouping is conveyed through the Hairline Rule (borders) and whitespace/rhythm alone, never through
-elevation. This is documented as the current state rather than a permanent prohibition — a future
-surface may introduce restrained shadow use if a real need arises, but it isn't part of the system
-today and shouldn't be reached for by default.
-
-## Shapes
-
-Sharp rectangles everywhere. Border-radius is effectively zero across the system — buttons, tags,
-cards, inputs, and containers all have hard corners. The single exception is the ~8px filled circle
-marking each Timeline event (`rounded-full`), which exists purely as a point-anchor glyph, not as
-evidence of a rounded-corner language. Borders are always `1px` solid in the hairline token; they
-serve double duty as dividers (`border-b`) and structural rails (`border-l`).
+- The code has no `box-shadow`. Show depth only with borders and space. A future component can
+  add a shadow for a real need, but do not add one by default.
+- Each corner is square: buttons, tags, cards, inputs and containers. The one exception is the
+  8px dot (`rounded-full`) on each timeline event.
+- Each border is 1px and solid. Borders are dividers (`border-b`) and rails (`border-l`).
 
 ## Media & Figures
 
-The system was text-only until case studies needed to show things. The rule that keeps imagery from
-turning "The Build Log" into a brochure: **a figure is evidence, never atmosphere.** If an image
-can't be captioned with what it proves, it doesn't belong on the page — no hero shots, no stock
-photography, no illustration, no decorative screenshots of a UI already described in the prose.
+**A figure is evidence, not decoration.** If a caption cannot say what the image proves, the image
+does not belong on the page. Do not add a hero image, a stock photo, an illustration or a
+screenshot of a UI that the text already describes.
 
-- **Frame:** a `1px` hairline border around the media itself, zero radius, no shadow — the same
-  treatment every other bounded region gets. The figure never becomes a lifted card.
-- **Caption:** required, in mono at `0.75rem`/`graphite`, below the media. It behaves like the
-  metadata rails elsewhere in the system: a system readout describing the artifact above it.
-- **Motion:** MP4/WebM only, `muted playsinline loop preload="metadata"` with a poster frame.
-  **Never a GIF** — a few seconds of UI motion runs 2–5 MB as GIF, can't be optimized by `sharp`,
-  and the Lighthouse budget (LCP ≤ 2500ms, perf ≥ 0.9) won't absorb it.
-- **Images** go through `astro:assets` so dimensions are intrinsic and CLS stays at zero. Raw
-  `<img>` in content is not the pattern.
-- **Swatches** are the preferred way to show a color spec: a fixed 16×16 hairline-bordered chip next
-  to its hex value in mono. It carries a palette as evidence at zero image weight, and it reads as a
-  spec readout rather than a design showcase — see the phase-color table in the Ocho case study.
+- **Frame:** a 1px hairline border around the media. No radius and no shadow.
+- **Caption:** necessary. Mono, `0.75rem`, graphite, below the media.
+- **Motion:** MP4 or WebM only, with `muted playsinline loop preload="metadata"` and a poster
+  frame. Never a GIF. A few seconds of UI motion as a GIF is 2 to 5 MB. `sharp` cannot optimize
+  it, and the Lighthouse budget (LCP 2500 ms or less, performance 0.9 or more) cannot absorb it.
+- **Images:** through `astro:assets`, so each image has its size and causes no layout shift. Do not
+  use a raw `<img>` in content.
+- **Swatches:** show a color value as a 16 by 16 chip with a hairline border, next to the hex value
+  in mono. For an example, see the phase color table in the Ocho case study.
 
-Both are implemented in `src/components/content/` (`Figure.astro`, `Swatch.astro`) and styled under
-`.prose` in `src/styles/global.css`.
+`src/components/content/Figure.astro` and `Swatch.astro` implement these rules. The `.prose`
+styles in `src/styles/global.css` style them. For the authoring steps, see
+[`content.md`](content.md).
 
 ## Components
 
-Component philosophy: **utilitarian and inevitable.** No control softens itself with rounding or
-shadow — each one looks like the only reasonable way to build it, and borders plus mono labels do
-all the communicative work.
+Each control looks plain. Borders and mono labels carry the meaning, not radius or shadow.
 
 ### Buttons
 
-- **Shape:** Sharp rectangle, no radius (`{rounded.none}`); `min-h-[44px] min-w-[44px]` touch
-  target on every variant.
-- **Primary:** `1px` border in graphite, `paper` background, `ink` text, mono uppercase 12px,
-  `8px 16px` padding. Hover **inverts** fully — `ink` background, `paper` text — rather than
-  tinting; this is a hard swap, not a lighten/darken.
-- **Secondary:** No border, `graphite` (muted) text, `underline` with a hairline-colored underline.
-  Hover un-mutes the text to `ink` and darkens the underline to match.
-- **Hover / Focus:** All transitions are `150ms ease-out`. Focus-visible shows a `2px` outline in
-  `ink`, offset `4px` (the general control focus ring); a small number of high-visibility controls
-  (the skip link, the copy-code button) use the rare `terminal-green` accent for their focus
-  treatment instead — see the Rare Accent Rule.
-- **Press feedback:** Every control that defines a `hover:` state defines the matching `active:`
-  state too, using the same treatment (inverted fill for primary, un-muted text/underline for
-  secondary and tags). Touch devices never see `:hover`, so `:active` is what actually gives a
-  phone visitor feedback that a tap registered.
+`src/lib/buttonStyles.ts` holds the styles.
 
-### Chips / Tags
+- **Shape:** a square-cornered rectangle. Each variant has a 44 by 44 px minimum target.
+- **Primary:** a 1px graphite border, paper background, ink text, mono uppercase at `0.75rem`,
+  `8px 16px` padding. On hover the colors invert fully: ink background, paper text.
+- **Secondary:** no border. Graphite text with a hairline underline. On hover the text and the
+  underline change to ink.
+- **Transition:** `150ms ease-out`.
+- **Focus:** a 2px ink outline with a 4px offset.
+- **Press:** each `hover:` state has the same `active:` state. A phone does not show `:hover`, so
+  `:active` gives the feedback for a tap.
 
-- **Style:** Sharp rectangle, `1px` graphite border, `paper` background, `graphite` text, mono
-  uppercase at `10px`, `min-h-[24px]`.
-- **State:** When a tag is a link (e.g. a writing-post tag), hover inverts the border and text to
-  full-strength `ink`; static tags (project stack badges) have no interactive state.
+### Tags
 
-### Cards / Containers (Project Card — signature component)
+- The chip is at least 24px high. It has square corners, a 1px graphite border, paper background
+  and graphite text in mono, uppercase, at `10px`. A tag that is a link has a 44 by 44 px target
+  around the chip.
+- A tag that is a link, for example a post tag, changes its border and text to ink on hover and on
+  press. A static tag, for example a stack tag on a project, has no state.
 
-- **Corner Style:** None; sharp rectangle.
-- **Background:** Same as the page — no distinct card surface.
-- **Shadow Strategy:** None (see Elevation & Depth).
-- **Border:** `border-b` divider between entries; a `border-l` rail introduces the metadata column.
-- **Internal Padding:** `pb-12` between entries; `gap-6` between the content and metadata columns.
-- **Signature behavior:** desktop splits into a 7/5 grid — case-study content on one side, a
-  mono-type metadata "readout" (Status / Timeline / Stack count) behind a `border-l` rail on the
-  other — and alternates which side each is on by index (zig-zag), so the row never repeats the
-  same layout twice in a row. The rail itself is a desktop-only signature; below `md:`, a plain
-  mono-type "Status: … · Timeline: …" line (no rail, no grid) carries the same information so
-  mobile visitors aren't left without it.
+### Project card (signature component)
 
-### Writing Post Card
+- Same background as the page. No radius and no shadow.
+- A `border-b` divider between entries, and `pb-12` below each entry.
+- At `md:` and above, a 7/5 grid. The case study is on one side. A mono metadata readout (status,
+  timeline, stack count) is on the other side, behind a `border-l` rail. The two parts change sides
+  from one card to the next. `gap-6` separates the two columns.
+- Below `md:`, one mono line shows the same status and timeline, with no rail and no grid.
 
-- Simpler sibling of Project Card: no metadata rail, just a `border-b` divider, a muted mono
-  meta-line (`date · reading time`), title, summary, tag row, and a secondary "Read Post →" button.
+### Post card
 
-### Navigation (Header)
+The same divider as the project card, with no metadata rail. It shows a muted mono line
+(`date · reading time`), the title, the summary, the tags and a secondary "Read Post →" button.
 
-- **Style:** Single flat row, entirely in mono type, `text-xs`, `tracking-tight`, uppercase labels.
-- **Default / Hover / Active:** Inactive links are `graphite`, hovering un-mutes to `ink`. The
-  active route gets an `underline` in `ink` (via `aria-current="page"`), not a background or pill.
-- **Wordmark:** Bold uppercase text only ("Daniel Kindl") — no logomark/icon — underlines on hover.
-- **Divider glyph:** A literal `|` character separates the nav cluster from the theme toggle.
-- **Mobile:** Wraps via flexbox (`flex-wrap`), no separate mobile nav/hamburger pattern.
+### Header
 
-### Timeline (CV/About — signature component)
+- One row in mono type, `text-xs`, `tracking-tight`, uppercase.
+- An inactive link is graphite and changes to ink on hover. The link of the current page has an
+  ink underline through `aria-current="page"`.
+- The wordmark is the text "Daniel Kindl" in bold uppercase, with no icon. It shows an underline
+  on hover.
+- A `|` character separates the links from the theme toggle.
+- On mobile the row wraps. There is no separate mobile menu.
 
-- A `border-l` vertical rail with one small filled circle (`rounded-full`, the system's only
-  rounded shape) per event, title left / date right (mono, `tabular-nums`, uppercase, wide
-  tracking) on desktop, stacked on mobile.
+### Timeline (signature component)
 
-### Table of Contents (long-form writing and case studies)
+The CV uses it. It is a `border-l` rail with one 8px filled dot for each event. On desktop the title
+is on the left and the date on the right, in mono with `tabular-nums`, uppercase and wide tracking.
+On mobile they stack.
 
-- Mono `text-xs` links in a `<nav>`, appearing only when an entry has two or more H2/H3 headings.
-- **Desktop:** unpositioned by the component itself — the consuming page places it. Writing posts
-  give it its own sticky `border-l` column; case studies stack it inside the existing metadata
-  aside, above Summary, so it shares that rail rather than competing for a second one.
-- **Mobile:** a bordered `<details>` disclosure labelled `[+] On This Page`, following the Bracket
-  Label Rule.
-- The active entry un-mutes to `ink` and goes bold via an `IntersectionObserver` scrollspy — the
-  same "current state" vocabulary the header's `aria-current` underline uses.
+### Table of contents
 
-## Do's and Don'ts
+- Mono `text-xs` links in a `<nav>`. It shows only when an entry has two or more H2 or H3 headings.
+- On desktop, the page places it. A post gives it a sticky column with a `border-l` rail. A case
+  study puts it in the metadata column, above the summary.
+- On mobile, it is a bordered `<details>` element with the label `[+] On This Page`.
+- An `IntersectionObserver` marks the current section. Its link changes to ink and bold.
 
-### Do:
+## Do and do not
 
-- **Do** wrap transient system-state labels in literal square brackets and mono type (the Bracket
-  Label Rule) — `[Copy]`, `[Copied]`, `[Light]`/`[Dark]`.
-- **Do** separate every region with a single hairline border (bottom rule or left rail), never a
-  card background or shadow.
-- **Do** keep headings uppercase, bold, and tight-tracked in Space Grotesk; keep body copy in
-  Kindl Sans at comfortable `leading-relaxed`.
-- **Do** invert primary-button colors fully on hover (`ink`↔`paper`), not a partial tint.
-- **Do** keep every interactive target at least `44×44px`.
+Do:
 
-### Don't:
+- Put transient system-state labels in square brackets and mono type.
+- Separate each region with one hairline border: a bottom rule or a left rail.
+- Keep headings uppercase, bold and tight in Space Grotesk. Keep body text in Kindl Sans with
+  `leading-relaxed`.
+- Invert the colors of a primary button fully on hover.
+- Make each interactive target at least 44 by 44 px.
 
-- **Don't** add border-radius to buttons, tags, cards, or containers — sharp rectangles only,
-  outside the one timeline dot.
-- **Don't** introduce a box-shadow as a default pattern; the system currently has none, and any
-  future use should be a deliberate, isolated exception, not a systemic elevation model.
-- **Don't** use `terminal-green` decoratively (button fills, tag backgrounds, headings) — it's
-  reserved for selection highlight and focus/interaction signals only.
-- **Don't** use mono/bracket styling for permanent navigation labels or body copy — brackets signal
-  "this is transient system state," not "this is a link."
+Do not:
+
+- Add a border radius to a button, a tag, a card or a container.
+- Add a box shadow by default. A shadow must be a deliberate exception for one component.
+- Use terminal green for decoration, such as a button fill, a tag background or a heading.
+- Put brackets on permanent navigation labels. Use mono type for body text.

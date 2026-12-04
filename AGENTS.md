@@ -43,54 +43,17 @@ These limits apply to every task. A project rule cannot remove them.
 
 ## Project facts
 
-### Stack
+Each fact has one source. Read the page before you do the task.
 
-Astro 7, TypeScript (strict) and Tailwind CSS 4. The build output is static. GitHub Pages serves
-it. No island framework is installed. For an interactive component, run `npx astro add svelte` and
-use Svelte 5 runes with an explicit `client:*` directive. The Lighthouse script budget is 30 KB.
+| Task                                                            | Read                                                            |
+| :-------------------------------------------------------------- | :-------------------------------------------------------------- |
+| Any code change: setup, commands, checks, workflow, conventions | [`CONTRIBUTING.md`](CONTRIBUTING.md)                            |
+| Add or change a project or a post                               | [`docs/content.md`](docs/content.md)                            |
+| Write visitor-facing text on any page                           | The Voice section of [`docs/content.md`](docs/content.md#voice) |
+| Change color, type, layout or figures                           | [`docs/design.md`](docs/design.md)                              |
+| Deploy, check the live site or roll back                        | [`docs/operations.md`](docs/operations.md)                      |
+| Make or question a durable decision                             | [`docs/tech-decisions.md`](docs/tech-decisions.md)              |
 
-### Commands
+Open questions:
 
-- `./eng/verify.sh` is the one gate, local and in CI. Run it before you open a pull request. A
-  lint warning, an `astro check` hint or an Astro build warning fails it.
-- `npm run check` runs the source checks without the build.
-- `npm test` runs `src/lib/*.test.ts`. The tests in `test/*.test.mjs` check `dist/` and need a
-  fresh build. `./eng/verify.sh` runs both.
-- `astro dev --background` starts the dev server. Use `astro dev stop`, `status` and `logs`.
-
-### Workflow
-
-- Branch from `master` as `type/<issue>-slug`, for example `content/149-update-projects`.
-- Fill in `.github/pull_request_template.md`. The pull request title is the squash commit subject.
-- The merge method is squash only. GitHub deletes the branch after the merge.
-- Sentinel reviews each pull request. The required checks are `validate`, `lighthouse` and `pr-title`.
-- A merge to `master` deploys to production. Rollback: see ADR #24.
-- The repo setting `sha_pinning_required` is on. Pin each action to a full commit SHA, with the
-  version in a comment. See ADR #25.
-
-### Code
-
-- Theme colors are CSS variables in `src/styles/global.css`, under `:root` and
-  `:root[data-theme='dark']`. Use them through Tailwind arbitrary values, for example
-  `bg-(--bg-primary)`. Do not hard-code a theme color.
-- Prefer the path aliases in `tsconfig.json`, for example `@components/*`.
-- The collection schemas are in `src/content.config.ts`. A `draft: true` post is not in the
-  production build or RSS. `npm run dev` still shows it.
-
-### Documents
-
-- Read `docs/content.md` before you add or change a project or a post.
-- Read `docs/design.md` before you change color, type, layout or figures.
-- Visitor-facing copy follows the Voice section in `docs/content.md`, on every page.
-- Add an entry to `docs/tech-decisions.md` only for a durable decision: an architectural choice, a
-  tooling choice with a real trade-off, a choice that is costly to reverse, or a choice that a later
-  reader will question. A content change, a refactor or a dependency bump gets no entry.
-
-### Specifications and docs
-
-- Specifications: <no folder yet. Ask the owner.>
-- Decision records: `docs/tech-decisions.md`. See Project exceptions.
-- Coverage: no coverage command or gate exists.
-- Users: the visitors read the site itself. `docs/content.md` has the rules for its copy.
-- Developers: `README.md`, `docs/design.md` and `docs/tech-decisions.md`.
-- Operators: `.github/workflows/deploy.yml` and the rollback in ADR #24.
+- Specifications have no folder yet. Ask the owner before you write one.

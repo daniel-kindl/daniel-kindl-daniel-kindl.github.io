@@ -2,22 +2,27 @@
 
 ## Scope
 
-This is a static personal portfolio site (Astro, deployed to GitHub Pages). There's no backend,
-no authentication, no user accounts, and no user-submitted data — the only inputs are content
-files and dependencies in this repository. Realistic concerns are things like XSS via unescaped
-content rendering, dependency/supply-chain issues, or CI workflow injection (see
-`.github/workflows/`).
+This repository is a static portfolio site. Astro builds it, and GitHub Pages serves it behind
+Cloudflare. It has no backend, no login and no user accounts. The only visitor input is the search
+box, and the search runs in the browser. The build uses only the files and the dependencies in
+this repository.
 
-There's no versioning scheme to track — only the code currently deployed from `master` is
-supported.
+Examples of real concerns:
 
-## Reporting a Vulnerability
+- Cross-site scripting through content that is not escaped.
+- A problem in a dependency or in the supply chain.
+- Injection into a CI workflow in `.github/workflows/`.
 
-Please report vulnerabilities privately rather than opening a public issue:
+The site has no versions. Only the code that is deployed from `master` gets fixes.
 
-- Preferred: use GitHub's [private vulnerability reporting](https://github.com/daniel-kindl/daniel-kindl.github.io/security/advisories/new)
-  for this repository.
-- Alternatively, email hello@danielkindl.dev with details and reproduction steps.
+## Report a vulnerability
 
-I'll acknowledge reports within a few days and aim to fix confirmed issues promptly given this is
-a low-traffic personal site. No bug bounty is offered.
+Report a vulnerability privately. Do not open a public issue.
+
+- Preferred: use the
+  [private vulnerability reporting](https://github.com/daniel-kindl/daniel-kindl.github.io/security/advisories/new)
+  of this repository.
+- Alternative: send the details and the steps to reproduce to hello@danielkindl.dev.
+
+You get an answer within a few days. A confirmed problem gets a fix as soon as possible. There is
+no bug bounty.
