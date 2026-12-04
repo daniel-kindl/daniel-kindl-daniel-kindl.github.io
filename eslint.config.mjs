@@ -7,7 +7,7 @@ import globals from 'globals';
 
 export default defineConfig(
   {
-    ignores: ['dist/', '.astro/', 'node_modules/', '.remember/', '.agents/', '.claude/skills/'],
+    ignores: ['dist/', '.astro/', 'node_modules/', '.remember/'],
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,astro}'],

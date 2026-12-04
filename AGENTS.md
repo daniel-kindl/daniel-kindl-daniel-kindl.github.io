@@ -1,7 +1,5 @@
 # AGENTS.md
 
-This project uses the dkstack skills. Install them with `npx skills add daniel-kindl/dkstack`. Then use the `dk-setup` skill once.
-
 ## Hard limits
 
 These limits apply to every task. A project rule cannot remove them.
@@ -19,12 +17,9 @@ These limits apply to every task. A project rule cannot remove them.
 
 ## Project exceptions
 
-These project rules replace the dkstack v1 exceptions. The v1 rule pages that they named are not
-in the skills.
-
 ### Default branch
 
-- Project rule: the default branch is `master`. Read each dkstack rule about `main`, including the
+- Project rule: the default branch is `master`. Read each rule about `main`, including the
   hard limits above, as a rule about `master`.
 - Reason: GitHub Pages and the workflows of this repository use `master`.
 
